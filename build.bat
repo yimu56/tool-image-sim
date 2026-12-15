@@ -1,7 +1,6 @@
 @echo off
-chcp 65001 >nul 2>nul
-rem imgsim ä¸€é”®ç¼–è¯‘è„šæœ¬ï¼šæœºå°å›¾ç‰‡æ¨¡æ‹Ÿå™¨ï¼ˆGo + lxn/walkï¼‰
-rem ç¯å¢ƒè¦æ±‚ï¼šGo 1.21 æˆ–æ›´é«˜ç‰ˆæœ¬å¹¶å·²åŠ å…¥ PATHï¼›å¯ç›´æ¥åŒå‡»è¿è¡Œ build.bat
+rem imgsim Ò»¼ü±àÒë½Å±¾£º»úÌ¨Í¼Æ¬Ä£ÄâÆ÷£¨Go + lxn/walk£©
+rem »·¾³ÒªÇó£ºGo 1.21 »ò¸ü¸ß°æ±¾²¢ÒÑ¼ÓÈë PATH£»¿ÉÖ±½ÓË«»÷ÔËĞĞ build.bat
 cd /d "%~dp0"
 
 where go >nul 2>nul
@@ -10,23 +9,23 @@ if errorlevel 1 goto nogo
 if exist rsrc.syso goto build
 where rsrc >nul 2>nul
 if errorlevel 1 goto build
-echo æ­£åœ¨æ ¹æ® app.manifest ç”Ÿæˆ rsrc.syso ...
+echo ÕıÔÚ¸ù¾İ app.manifest Éú³É rsrc.syso ...
 rsrc -manifest app.manifest -arch amd64 -o rsrc.syso
 
 :build
 if not exist dist mkdir dist
-echo æ­£åœ¨ç¼–è¯‘ dist\imgsim.exe ...
+echo ÕıÔÚ±àÒë dist\imgsim.exe ...
 go build -trimpath -ldflags="-H windowsgui -s -w" -o dist\imgsim.exe .
 if errorlevel 1 goto fail
 echo.
-echo ç¼–è¯‘æˆåŠŸï¼šdist\imgsim.exe
+echo ±àÒë³É¹¦£ºdist\imgsim.exe
 exit /b 0
 
 :nogo
-echo æœªåœ¨ PATH ä¸­æ‰¾åˆ° Go å·¥å…·é“¾ã€‚
-echo è¯·å…ˆå®‰è£… Go 1.21 æˆ–æ›´é«˜ç‰ˆæœ¬ï¼Œç„¶åé‡æ–°è¿è¡Œæœ¬è„šæœ¬ã€‚
+echo Î´ÔÚ PATH ÖĞÕÒµ½ Go ¹¤¾ßÁ´¡£
+echo ÇëÏÈ°²×° Go 1.21 »ò¸ü¸ß°æ±¾£¬È»ºóÖØĞÂÔËĞĞ±¾½Å±¾¡£
 exit /b 1
 
 :fail
-echo ç¼–è¯‘å¤±è´¥ï¼Œè¯·æ ¹æ®ä¸Šæ–¹é”™è¯¯ä¿¡æ¯æ’æŸ¥ã€‚
+echo ±àÒëÊ§°Ü£¬Çë¸ù¾İÉÏ·½´íÎóĞÅÏ¢ÅÅ²é¡£
 exit /b 1
